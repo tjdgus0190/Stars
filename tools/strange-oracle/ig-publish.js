@@ -141,6 +141,7 @@ function pollOf(argv) {
       let j = null; try { j = JSON.parse(q.stdout); } catch (e) { j = null; }
       if (!j || j.error || !j.business_discovery) { skipped.push({ u, why: j && j.error ? j.error.message.slice(0, 60) : "응답 없음" }); continue; }
       const b = j.business_discovery, f = b.followers_count || 0;
+      if (f < (Number(process.env.REFS_MIN_FOLLOWERS) || 10000)) { skipped.push({ u, why: `팔로워 ${f}명 — 비율이 튀어 뺌` }); continue; }
       for (const m of (b.media && b.media.data) || []) {
         if (m.media_product_type !== "REELS" || Date.parse(m.timestamp.replace(/(\+\d\d)(\d\d)$/, "$1:$2")) < since) continue;
         rows.push({ user: b.username, followers: f, at: m.timestamp.slice(0, 10), views: m.view_count || null, likes: m.like_count, comments: m.comments_count, per_follower: f && m.view_count ? Math.round((m.view_count / f) * 100) / 100 : null, first: String(m.caption || "").split("\n")[0].slice(0, 90), url: m.permalink });
