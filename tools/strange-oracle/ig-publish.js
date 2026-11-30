@@ -124,6 +124,8 @@ function pollOf(argv) {
       let m = {};
       const q = spawnSync("curl", ["-sS", "-g", "--max-time", "60", `${API}/${x.id}/insights?metric=views,reach,saved,shares,total_interactions`], { encoding: "utf8" });
       try { const j = JSON.parse(q.stdout); (j.data || []).forEach((d) => { m[d.name] = d.values && d.values[0] ? d.values[0].value : d.total_value ? d.total_value.value : null; }); if (j.error) m = { error: j.error.message.slice(0, 80) }; } catch (e) { m = {}; }
+      // (2026-11-30) 릴스: 평균 시청 시간(초) — 이야기가 어디서 지루한지 보는 가장 중요한 숫자
+      if (x.media_type === "VIDEO") { const w = spawnSync("curl", ["-sS", "-g", "--max-time", "60", `${API}/${x.id}/insights?metric=ig_reels_avg_watch_time`], { encoding: "utf8" }); try { const d = (JSON.parse(w.stdout).data || [])[0]; if (d) m.avg_watch_s = Math.round((d.values && d.values[0] ? d.values[0].value : d.total_value.value) / 100) / 10; } catch (e) { /* 없으면 비움 */ } }
       rows.push({ at: x.timestamp, type: x.media_type, first: String(x.caption || "").split("\n")[0].slice(0, 80), likes: x.like_count, comments: x.comments_count, ...m, url: x.permalink });
     }
     return out({ items: rows });
