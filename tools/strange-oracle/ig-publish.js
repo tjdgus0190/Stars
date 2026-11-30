@@ -14,6 +14,8 @@
 //   node tools/strange-oracle/ig-publish.js publish-at <컨테이너 id> [HHMM=1900]                    → 한국 시각 그때까지 스스로 기다렸다가 올린다(2026-11-24: 게시 순간에 명령을 새로 못 돌리는 일 대비, 컨테이너 만든 직후 백그라운드로 한 번 띄운다)
 //     오늘(한국 날짜) 이미 올라간 게시물이 있으면 올리지 않는다. 22:00이 지나면 올리지 않는다.
 //   node tools/strange-oracle/ig-publish.js insights [개수]                        → 최근 게시물별 조회·도달·저장·공유·좋아요·댓글(성과로 배우기)
+//   node tools/strange-oracle/ig-publish.js refs [아이디 ...]                        → 참고 계정들의 최근 릴스를 조회수 순으로(첫 줄·조회·좋아요·댓글·조회/팔로워 비율·주소). 아이디를 안 주면 autopost/refs.json의 목록
+//     (2026-11-30 운영자: 「비슷한 주제의 조회수 많은 릴스를 참고」 — 공개 비즈니스·크리에이터 계정만 읽힌다(business_discovery). 영상 자체는 받지 않는다)
 //   node tools/strange-oracle/ig-publish.js check-url <커밋> <경로>                                  → jsDelivr가 그 파일을 내주는지(형식·크기)
 // 결과는 마지막 줄에 JSON 한 줄. 실패하면 종료 코드 1과 {"error": ...}
 "use strict";
@@ -130,6 +132,23 @@ function pollOf(argv) {
     }
     return out({ items: rows });
   }
+  if (cmd === "refs") {
+    let names = a.filter((x) => /^[A-Za-z0-9._]{1,30}$/.test(x));
+    if (!names.length) { try { names = JSON.parse(fs.readFileSync(path.join(ROOT, "marketing", "strange-oracle", "autopost", "refs.json"), "utf8")).accounts.map((x) => x.username); } catch (e) { fail("참고 계정 아이디를 주거나 autopost/refs.json을 만들 것"); } }
+    const id = me().user_id || me().id, since = Date.now() - 60 * 86400e3, rows = [], skipped = [];
+    for (const u of names) {
+      const q = spawnSync("curl", ["-sS", "-g", "--max-time", "60", `${API}/${id}?fields=business_discovery.username(${u}){username,followers_count,media.limit(40){caption,media_product_type,like_count,comments_count,view_count,permalink,timestamp}}`], { encoding: "utf8" });
+      let j = null; try { j = JSON.parse(q.stdout); } catch (e) { j = null; }
+      if (!j || j.error || !j.business_discovery) { skipped.push({ u, why: j && j.error ? j.error.message.slice(0, 60) : "응답 없음" }); continue; }
+      const b = j.business_discovery, f = b.followers_count || 0;
+      for (const m of (b.media && b.media.data) || []) {
+        if (m.media_product_type !== "REELS" || Date.parse(m.timestamp.replace(/(\+\d\d)(\d\d)$/, "$1:$2")) < since) continue;
+        rows.push({ user: b.username, followers: f, at: m.timestamp.slice(0, 10), views: m.view_count || null, likes: m.like_count, comments: m.comments_count, per_follower: f && m.view_count ? Math.round((m.view_count / f) * 100) / 100 : null, first: String(m.caption || "").split("\n")[0].slice(0, 90), url: m.permalink });
+      }
+    }
+    rows.sort((x, y) => (y.per_follower || 0) - (x.per_follower || 0));
+    return out({ top: rows.slice(0, Number(process.env.REFS_TOP) || 15), total: rows.length, skipped });
+  }
   if (cmd === "check-url") { const u = cdn(a[0], a[1]); return out(Object.assign({ url: u }, head(u))); }
   if (cmd === "carousel") {
     const [sha, capFile, ...imgs] = a;
@@ -188,5 +207,5 @@ function pollOf(argv) {
     const m = curl("GET", `${API}/${p.id}?fields=permalink,timestamp`);
     return out({ media: p.id, url: m.permalink, at: m.timestamp });
   }
-  fail("명령: whoami | recent | insights | carousel | reel | publish | publish-at | check-url");
+  fail("명령: whoami | recent | insights | refs | carousel | reel | publish | publish-at | check-url");
 })();
