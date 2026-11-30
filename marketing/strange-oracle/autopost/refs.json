@@ -1,0 +1,25 @@
+{
+  "note": "참고 계정(2026-11-30 운영자: 비슷한 주제의 조회수 많은 릴스 참고). 공개 비즈니스·크리에이터 계정만 읽힌다. 운영자가 한국 계정을 더하면 좋다(아이디만 적는다). 구조·훅만 참고하고 내용·문장·영상은 베끼지 않는다.",
+  "accounts": [
+    {
+      "username": "historyhit",
+      "why": "역사 이야기 릴스 — 「Would you…?」처럼 보는 사람을 끌어들이는 훅"
+    },
+    {
+      "username": "history",
+      "why": "역사 채널 릴스"
+    },
+    {
+      "username": "atlasobscura",
+      "why": "기묘한 장소·풍습·미스터리"
+    },
+    {
+      "username": "britishmuseum",
+      "why": "유물·고대 문명 이야기"
+    },
+    {
+      "username": "smithsonian",
+      "why": "역사·과학 이야기"
+    }
+  ]
+}
