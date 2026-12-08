@@ -43,7 +43,10 @@ async function curlMedia(url, fields) {
     let j = null; try { j = JSON.parse(r.stdout); } catch (e) { j = null; }
     const transient = j && j.error && (j.error.code === 9004 || j.error.error_subcode === 2207052 || j.error.is_transient);
     if (transient && i < 3) { await sleep(30000); continue; }
-    return curl("POST", url, fields); // 마지막 판정은 원래 길로(오류면 멈춤)
+    if (r.status !== 0) fail("curl 실패", { stderr: String(r.stderr).slice(0, 300) });
+    if (!j) fail("JSON이 아닌 응답", { body: String(r.stdout).slice(0, 300) });
+    if (j.error) fail("인스타그램 API 오류", { api: { message: j.error.message, type: j.error.type, code: j.error.code, sub: j.error.error_subcode } });
+    return j;
   }
 }
 function curl(method, url, fields) {
