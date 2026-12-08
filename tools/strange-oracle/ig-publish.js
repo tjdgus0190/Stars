@@ -34,6 +34,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const out = (o) => { console.log(JSON.stringify(o)); };
 const fail = (msg, extra) => { out(Object.assign({ error: msg }, extra || {})); process.exit(1); };
 
+// (2026-12-08) 인스타가 사진·영상 주소를 잠깐 못 받아 가는 일(code 9004 · sub 2207052 「Only photo or video can be accepted」)은 잠시 뒤 다시 하면 된다 → 컨테이너 만들기만 30초 간격으로 최대 4번
+async function curlMedia(url, fields) {
+  for (let i = 0; ; i++) {
+    const args = ["-sS", "-g", "--max-time", "120", "-X", "POST", url];
+    for (const [k, v] of Object.entries(fields || {})) if (v != null) args.push("--form-string", `${k}=${v}`);
+    const r = spawnSync("curl", args, { encoding: "utf8" });
+    let j = null; try { j = JSON.parse(r.stdout); } catch (e) { j = null; }
+    const transient = j && j.error && (j.error.code === 9004 || j.error.error_subcode === 2207052 || j.error.is_transient);
+    if (transient && i < 3) { await sleep(30000); continue; }
+    return curl("POST", url, fields); // 마지막 판정은 원래 길로(오류면 멈춤)
+  }
+}
 function curl(method, url, fields) {
   const args = ["-sS", "-g", "--max-time", "120", "-X", method, url]; // -g: 주소의 {} [] 를 curl 묶음 기호로 읽지 않게
   for (const [k, v] of Object.entries(fields || {})) if (v != null) args.push("--form-string", `${k}=${v}`);
@@ -161,7 +173,7 @@ function pollOf(argv) {
     for (const f of imgs) {
       const u = cdn(sha, f);
       await ready(u, "image/jpeg");
-      kids.push(curl("POST", `${API}/${id}/media`, { image_url: u, is_carousel_item: "true" }).id);
+      kids.push((await curlMedia(`${API}/${id}/media`, { image_url: u, is_carousel_item: "true" })).id);
     }
     const c = curl("POST", `${API}/${id}/media`, { media_type: "CAROUSEL", children: kids.join(","), caption: cap, poll_attachment: poll });
     return out({ container: c.id, children: kids.length, poll: !!poll });
@@ -175,7 +187,7 @@ function pollOf(argv) {
     await ready(vu, "video/mp4");
     const fields = { media_type: "REELS", video_url: vu, caption: cap, share_to_feed: "true", poll_attachment: poll };
     if (cover) { const cu = cdn(sha, cover); await ready(cu, "image/jpeg"); fields.cover_url = cu; }
-    const c = curl("POST", `${API}/${id}/media`, fields);
+    const c = await curlMedia(`${API}/${id}/media`, fields);
     for (let i = 0; i < 60; i++) { // 영상 처리: 최대 약 10분
       const s = curl("GET", `${API}/${c.id}?fields=status_code,status`);
       if (s.status_code === "FINISHED") return out({ container: c.id, poll: !!poll });
