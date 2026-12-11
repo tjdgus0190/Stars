@@ -1,6 +1,6 @@
 // 전설 릴스 공용 조립기 (2026-11-13). 편마다 legend/ep/<편>.js 설정 하나(window.EPISODE)로 장면을 만든다.
 // 설정은 소리 스크립트(render/sound-legend.js)도 같은 파일을 읽어 시각을 맞춘다. 모든 움직임은 CSS 애니메이션 시작 시각으로만 정한다. 무작위 값 없음.
-// 설정 키: T(시각표) · eyebrow · caps[[시작, 끝, html, 종류]] · h2{t, html} · shots[Paint 장면] · gold/red[[켜기, 끄기]] · leaks[] · white[] · redHits[]
+// end.label(선택, 기본 「이 전설이 잠든 곳」, 2026-12-11 「당신」 편용) · 설정 키: T(시각표) · eyebrow · caps[[시작, 끝, html, 종류]] · h2{t, html} · shots[Paint 장면] · gold/red[[켜기, 끄기]] · leaks[] · white[] · redHits[]
 //          bubbles{t, out, items[[이름, 말, x, y, 색조]]} · prop{html, t0, t1, cls} · meteors{t0, n} · heave(t) · ask{choices, line} · end{room, pitch, next}
 (function () {
   const E = window.EPISODE;
@@ -108,7 +108,7 @@
   E.ask.choices.forEach((t, k) => ask.append(anim($("b", k ? "no" : "", t), [`pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) ${T.q + 0.6 + k * 0.3}s both`])));
   stage.append(anim(ask, [`hide 0.4s ease-in ${T.end - 0.4}s forwards`]));
   stage.append(anim($("p", "askline", E.ask.line), [`cap-in 0.6s var(--ease-out) ${T.q + 1.4}s both`, `hide 0.4s ease-in ${T.end - 0.4}s forwards`]));
-  const end = $("div", "endcard", `<p class="e1">이 전설이 잠든 곳</p>
+  const end = $("div", "endcard", `<p class="e1">${E.end.label || "이 전설이 잠든 곳"}</p>
     <p class="e2">${E.end.room}</p>
     <p class="logo e3">낯선 점술관</p>
     <p class="e4">STRANGE ORACLE</p>
