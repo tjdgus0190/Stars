@@ -62,6 +62,12 @@ if (PORT === 8787 || PORT === 8788) throw new Error("포트 8787·8788은 쓰지
   const f = m && path.join(__dirname, "..", "scenes", "legend", "ep", `${m[1]}.js`);
   if (m && !ADS[which] && fs.existsSync(f)) { const c = require(f); ADS[which] = { scene: `legend-ep.html?ep=${m[1]}`, out: `legend-ep-${m[1]}-ko.mp4`, frames: Math.round(c.T.dur * FPS) }; }
 }
+// (2026-12-13) 자동 게시 제품 화면 틀: scenes/pf/ep/<편>.js → 「pf-<편>」
+{
+  const m = /^pf-([a-z0-9-]+)$/.exec(which);
+  const f = m && path.join(__dirname, "..", "scenes", "pf", "ep", `${m[1]}.js`);
+  if (m && !ADS[which] && fs.existsSync(f)) { const c = require(f); ADS[which] = { scene: `pf.html?ep=${m[1]}`, out: `pf-${m[1]}-ko.mp4`, frames: Math.round(c.T.dur * FPS) }; }
+}
 const list = which === "all" ? Object.keys(ADS) : [which];
 if (!list.every((k) => ADS[k])) throw new Error(`알 수 없는 안: ${which} (ad1 | ad2 | ad3 | ad1x | ad2x | ad3x | ad4x | ad5x | ad6x | reel-<방> | all)`);
 

@@ -1,0 +1,116 @@
+// 자동 게시 「제품 화면 틀」 (2026-12-13 운영자: 심층상담 광고(ad13) 같은 포맷으로. 안내자 초상 그대로 쓰고 AI 정보 표시는 운영자가 앱에서 켠다).
+// pf.html?ep=<편> → pf/ep/<편>.js(window.PF)를 읽어 ad10·ad13의 그림·움직임(ad10-guides.css)으로 조립한다. 소리는 sound-legend.js가 같은 파일(T·sound)을 읽는다.
+// 편 설정:
+//   T { b1: 첫 장면 끝, b2: 본문 시작(보통 b1), q: 물음 시작, end: 끝 화면 시작, dur: 전체 길이 }
+//   hook { face: 방 코드, bg: 방 코드, html: 첫 줄(첫 프레임부터 보임), sub: 아래 작은 줄 }
+//   segs [ { type: "chat", r, n: 이름, room: 방 이름, t, t1, q: 내 질문, say: [안내자 말풍선…](마지막은 금빛 되묻기) }
+//          { type: "say", r, t, t1, lines: [[시각, html]…] }  — 초상 아치 + 그 아래 자막이 차례로 ]
+//   notes [[t0, t1, 아래 작은 줄]] · ask { html } (T.q~T.end 큰 물음) · end { feat, cta }
+// 방 코드: saju ogham star decan tzolkin rune sibyl. 움직임은 CSS 애니메이션 시작 시각으로만(렌더 도구가 시각을 맞춘다).
+(function () {
+  const P = window.PF;
+  if (!P) return;
+  const T = P.T;
+  const IMG = (r) => `/products/strange-oracle/img/guide/${r}.webp`;
+  const DEX = (r) => `/products/strange-oracle/img/dex/dex-${r}.webp`;
+  const ORDER = ["saju", "ogham", "star", "decan", "tzolkin", "rune", "sibyl"];
+  const $ = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const anim = (el, list) => { el.style.animation = list.join(", "); return el; };
+  const stage = document.querySelector(".stage");
+  const add = (el) => stage.insertBefore(el, stage.querySelector(".safe-guide"));
+  const box = (el, x, y, w, h) => { Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); return el; };
+  const arch = (r, x, y, w, h) => { const a = box($("div", "arch10"), x, y, w, h); const p = $("div", "pt"); p.style.setProperty("--img", `url("${IMG(r)}")`); a.append(p); return a; };
+  const bg = (r, t0, t1, o = 0.28) => { const b = $("div", "bg10"); b.style.setProperty("--img", `url("${DEX(r)}")`); b.style.setProperty("--o", o); anim(b, [`bgin10 0.5s ease-out ${t0}s both`, `fo10 0.4s ease-in ${t1}s forwards`]); add(b); };
+  let capN = 0;
+  const cap = (html, top, t0, t1, size) => {
+    const c = $("p", "cap10", html);
+    c.dataset.cap = "P" + ++capN;
+    c.style.top = top + "px";
+    if (size) c.style.fontSize = size + "px";
+    return add(anim(c, [`in10 0.4s var(--soft) ${t0}s both`, `fo10 0.25s ease-in ${t1}s forwards`]));
+  };
+
+  // ── 첫 장면: 안내자 초상 + 약속 한 줄(첫 프레임부터 보임)
+  const H = P.hook;
+  bg(H.bg || H.face, 0, T.b1 - 0.2, 0.26);
+  const hook = add($("div", "day10"));
+  const face = arch(H.face, 345, 640, 390, 520);
+  face.style.opacity = 1;
+  hook.append(anim(face, [`kb10 ${T.b1 + 0.2}s linear 0s both`]));
+  const hc = $("p", "cap10", H.html);
+  hc.dataset.cap = "H1";
+  hc.style.cssText = "top:300px;opacity:1";
+  hook.append(hc);
+  if (H.sub) {
+    const sub = $("p", "cap10", H.sub);
+    sub.style.cssText = "top:1200px;font:700 40px/1.3 var(--font-serif);color:oklch(0.86 0.06 85)";
+    hook.append(anim(sub, [`in10 0.45s var(--soft) 0.5s both`]));
+  }
+  anim(hook, [`fo10 0.3s ease-in ${T.b1 - 0.3}s forwards`]);
+
+  // ── 본문
+  (P.segs || []).forEach((o) => {
+    bg(o.bg || o.r, o.t, o.t1, 0.26);
+    if (o.type === "chat") {
+      const c = add($("div", "chat10", `<div class="chat10__head"><span class="chat10__face"></span><span><b>${o.n}</b><small>상담 중 · ${o.room}</small></span></div><div class="chat10__body chat13"></div>`));
+      c.querySelector(".chat10__face").style.backgroundImage = `url("${IMG(o.r)}")`;
+      anim(c, [`pop10 0.4s var(--soft) ${o.t}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]);
+      const b = c.querySelector(".chat10__body");
+      const t0 = o.t + 0.35;
+      b.append(anim($("p", "msg10 me", o.q), [`grow13 0.3s var(--soft) ${t0}s both`]));
+      const gap = o.gap || 1.0;
+      const TS = o.say.map((_, i) => t0 + 1.0 + i * gap);
+      const tyRow = $("div", "row13");
+      const tf = $("span", "face10 f13"); tf.style.backgroundImage = `url("${IMG(o.r)}")`; tf.style.opacity = "1";
+      tyRow.append(tf, $("span", "typing10 ty13", "<i></i><i></i><i></i>"));
+      b.append(anim(tyRow, [`grow13 0.2s ease-out ${t0 + 0.35}s both`, `shrink13 0.12s ease-in ${TS[0] - 0.08}s forwards`]));
+      o.say.forEach((s, i) => {
+        const row = $("div", "row13");
+        const fc = $("span", "face10 f13"); fc.style.backgroundImage = `url("${IMG(o.r)}")`; fc.style.opacity = "1";
+        if (i) fc.style.visibility = "hidden";
+        row.append(fc, $("p", "msg10 g m13" + (o.gold !== false && i === o.say.length - 1 && o.say.length > 1 ? " q" : ""), s));
+        b.append(anim(row, [`grow13 0.35s var(--soft) ${TS[i]}s both`]));
+      });
+      if (o.label) cap(o.label, 330, o.t, o.t1, 54);
+    } else if (o.type === "say") {
+      const a = arch(o.r, 395, 300, 290, 386);
+      add(anim(a, [`pop10 0.45s var(--soft) ${o.t}s both`, `kb10 ${o.t1 - o.t}s linear ${o.t}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
+      if (o.name) cap(o.name, 712, o.t + 0.15, o.t1, 40).style.color = "oklch(0.86 0.06 85)";
+      let top = 800;
+      o.lines.forEach(([t, html, keep]) => { const c = cap(html, top, t, keep === false ? Math.min(o.t1, t + 3) : o.t1); top += (c.innerHTML.split("<br>").length) * 92 + 56; });
+    }
+  });
+  (P.notes || []).forEach(([t0, t1, s]) => { const n = $("p", "ai10", s); n.dataset.cap = "N" + t0; add(anim(n, [`fi10 0.4s ease-out ${t0}s both`, `fo10 0.3s ease-in ${t1}s forwards`])); });
+
+  // ── 물음
+  if (P.ask) {
+    bg(P.ask.bg || H.face, T.q, T.end - 0.1, 0.2);
+    const a = arch(P.ask.face || H.face, 395, 340, 290, 386);
+    add(anim(a, [`pop10 0.4s var(--soft) ${T.q}s both`, `fo10 0.25s ease-in ${T.end - 0.1}s forwards`]));
+    cap(P.ask.html, 800, T.q + 0.1, T.end - 0.1, 66);
+    if (P.ask.sub) cap(P.ask.sub, 1060, T.q + 0.5, T.end - 0.1, 40);
+  }
+
+  // 별가루 결정 몇 알
+  [[120, 1150, 60, 0.6, 0.6], [930, 460, 52, 2.0, 0.55], [150, 520, 50, T.b2 + 2, 0.55], [920, 1120, 62, T.b2 + 4, 0.6], [140, 420, 56, T.end + 0.3, 0.7], [930, 540, 64, T.end + 0.7, 0.75]]
+    .forEach(([x, y, s, t, o]) => { const d = box($("span", "dust10"), x - s / 2, y, s, s); d.style.setProperty("--s", s + "px"); d.style.setProperty("--o", o); add(anim(d, [`float10 2.4s ease-in-out ${t}s both`])); });
+
+  // ── 끝 화면: 로고 · 일곱 안내자 · 한 줄 · 행동 문구 · 주소
+  const end = $("div", "end10");
+  end.append($("p", "eb", "STRANGE ORACLE"));
+  end.append(anim($("p", "logo", "낯선 점술관"), [`shimmer10 1.4s ease-in-out ${T.end + 0.6}s both`]));
+  const row = $("div", "row");
+  ORDER.forEach((r, i) => { const a = arch(r, 0, 0, 98, 130); a.style.position = "relative"; a.style.left = a.style.top = ""; row.append(anim(a, [`pop10 0.3s var(--soft) ${T.end + 0.25 + i * 0.06}s both`])); });
+  end.append(row);
+  const feat = $("p", "feat", P.end.feat);
+  feat.dataset.cap = "E1";
+  end.append(anim(feat, [`in10 0.4s var(--soft) ${T.end + 0.8}s both`]));
+  const cta = $("p", "cta", `<span>${P.end.cta}</span>`);
+  cta.dataset.cap = "C1";
+  cta.style.top = "990px";
+  end.append(anim(cta, [`pop10 0.45s var(--soft) ${T.end + 1.15}s both`]));
+  const url = $("p", "url", P.end.url || "프로필 링크에서");
+  url.style.top = "1100px";
+  end.append(anim(url, [`fi10 0.4s ease-out ${T.end + 1.35}s both`]));
+  add(anim(end, [`fi10 0.35s ease-out ${T.end}s both`]));
+})();

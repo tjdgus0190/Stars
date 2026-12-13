@@ -20,10 +20,12 @@ const TT = {
 };
 // 공용 틀 편(scenes/legend/ep/<편>.js)은 그 설정 파일에서 시각표와 소리 목록을 읽는다
 const EPFILE = path.resolve(__dirname, "..", "scenes", "legend", "ep", `${EP}.js`);
-const EPCONF = !TT[EP] && fs.existsSync(EPFILE) ? require(EPFILE) : null;
+const PFFILE = path.resolve(__dirname, "..", "scenes", "pf", "ep", `${EP}.js`); // (2026-12-13) 제품 화면 틀 편도 같은 소리판
+const IS_PF = !TT[EP] && !fs.existsSync(EPFILE) && fs.existsSync(PFFILE);
+const EPCONF = !TT[EP] && (fs.existsSync(EPFILE) || IS_PF) ? require(IS_PF ? PFFILE : EPFILE) : null;
 if (!TT[EP] && !EPCONF) throw new Error(`알 수 없는 편: ${EP} (sibyl | cassandra | norn | scenes/legend/ep/의 편)`);
 const T = TT[EP] || EPCONF.T;
-const VIDEO = EPCONF ? `legend-ep-${EP}-ko` : `legend-${EP === "norn" ? "rune" : EP}-ko`; // 보류한 「세 여인」 편은 파일 이름이 legend-rune-ko(옛 이름)
+const VIDEO = IS_PF ? `pf-${EP}-ko` : EPCONF ? `legend-ep-${EP}-ko` : `legend-${EP === "norn" ? "rune" : EP}-ko`; // 보류한 「세 여인」 편은 파일 이름이 legend-rune-ko(옛 이름)
 const OUT = path.resolve(__dirname, "..", "out");
 const SR = 48000, DUR = T.dur, N = SR * DUR;
 const L = new Float32Array(N), R = new Float32Array(N), VL = new Float32Array(N), VR = new Float32Array(N);
