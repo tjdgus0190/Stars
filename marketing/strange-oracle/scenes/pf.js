@@ -21,6 +21,22 @@
   const box = (el, x, y, w, h) => { Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); return el; };
   const arch = (r, x, y, w, h) => { const a = box($("div", "arch10"), x, y, w, h); const p = $("div", "pt"); p.style.setProperty("--img", `url("${IMG(r)}")`); a.append(p); return a; };
   const bg = (r, t0, t1, o = 0.28) => { const b = $("div", "bg10"); b.style.setProperty("--img", `url("${DEX(r)}")`); b.style.setProperty("--o", o); anim(b, [`bgin10 0.5s ease-out ${t0}s both`, `fo10 0.4s ease-in ${t1}s forwards`]); add(b); };
+  // 카드 고르기 모양(이 틀에서만)
+  const css = document.createElement("style");
+  css.textContent = `.card14{position:absolute;perspective:1600px;opacity:0}
+.card14 .in{position:absolute;inset:0;transform-style:preserve-3d}
+.card14 .bk,.card14 .fr{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid oklch(0.8 0.1 82)}
+.card14 .bk{background:radial-gradient(circle at 50% 40%,oklch(0.28 0.07 285),oklch(0.13 0.04 285));box-shadow:0 0 0 8px oklch(0.16 0.04 285),0 18px 50px oklch(0.05 0.02 280/0.7)}
+.card14 .bk i{font-style:normal;font-size:110px;color:oklch(0.82 0.1 82);text-shadow:0 0 30px oklch(0.8 0.12 75/0.6)}
+.card14 .bk b{margin-top:22px;font:700 40px/1.2 var(--font-serif);color:oklch(0.9 0.06 85)}
+.card14 .fr{transform:rotateY(180deg);background:linear-gradient(170deg,oklch(0.93 0.04 85),oklch(0.84 0.07 80));box-shadow:0 0 60px oklch(0.8 0.12 75/0.55)}
+.card14 .fr .g{margin:0;font:400 150px/1 serif;color:oklch(0.25 0.06 285)}
+.card14 .fr .n{margin:18px 0 0;font:900 46px/1.1 var(--font-serif);color:oklch(0.22 0.05 285)}
+.card14 .fr .s{margin:8px 0 0;font:700 30px/1.2 var(--font-serif);color:oklch(0.4 0.06 285)}
+@keyframes flip14{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes lift14{to{transform:translateY(-30px) scale(1.06)}}
+@keyframes settle14{from{transform:translateY(-30px) scale(1.06)}to{transform:none;filter:brightness(0.75)}}`;
+  document.head.append(css);
   let capN = 0;
   const cap = (html, top, t0, t1, size) => {
     const c = $("p", "cap10", html);
@@ -72,6 +88,19 @@
         b.append(anim(row, [`grow13 0.35s var(--soft) ${TS[i]}s both`]));
       });
       if (o.label) cap(o.label, 330, o.t, o.t1, 54);
+    } else if (o.type === "cards") {
+      // 카드 고르기(2026-12-14): 뒤집힌 카드 n장 → 차례로 뒤집히며 앞면(기호·이름)과 아래 풀이 자막. cards [{ glyph, name, sub, text, at }]
+      const n = o.cards.length, W = 270, Hh = 400, gap = 36, x0 = (1080 - (n * W + (n - 1) * gap)) / 2;
+      o.cards.forEach((c, i) => {
+        const at = c.at, nx = i < n - 1 ? o.cards[i + 1].at : o.t1;
+        const wrap = box($("div", "card14"), x0 + i * (W + gap), 380, W, Hh);
+        wrap.innerHTML = `<div class="in"><div class="bk"><i>✦</i><b>${o.backName ? c.name : ""}</b></div><div class="fr"><p class="g">${c.glyph}</p><p class="n">${c.name}</p><p class="s">${c.sub || ""}</p></div></div>`;
+        anim(wrap, [`pop10 0.4s var(--soft) ${o.t + i * 0.12}s both`, `lift14 0.3s ease-out ${at}s both`, `settle14 0.3s ease-in ${nx}s forwards`, `fo10 0.25s ease-in ${o.t1}s forwards`]);
+        anim(wrap.querySelector(".in"), [`flip14 0.55s var(--soft) ${at}s both`]);
+        add(wrap);
+        cap(c.text, 880, at + 0.35, nx - 0.05, 56);
+      });
+      if (o.lead) cap(o.lead[1], 880, o.lead[0], o.cards[0].at - 0.05, 60);
     } else if (o.type === "say") {
       const a = arch(o.r, 395, 300, 290, 386);
       add(anim(a, [`pop10 0.45s var(--soft) ${o.t}s both`, `kb10 ${o.t1 - o.t}s linear ${o.t}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
