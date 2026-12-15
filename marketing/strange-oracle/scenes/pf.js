@@ -33,6 +33,10 @@
 .card14 .fr .g{margin:0;font:700 130px/1 serif;color:oklch(0.25 0.06 285)}
 .card14 .fr .n{margin:18px 0 0;font:900 46px/1.1 var(--font-serif);color:oklch(0.22 0.05 285)}
 .card14 .fr .s{margin:8px 0 0;font:700 30px/1.2 var(--font-serif);color:oklch(0.4 0.06 285)}
+.row15{position:absolute;opacity:0;border-radius:26px;padding:20px 34px;box-sizing:border-box;background:oklch(0.24 0.06 285/0.95);border:3px solid oklch(0.82 0.11 82);box-shadow:0 12px 40px oklch(0.05 0.02 280/0.6)}
+.row15 .k{margin:0;font:700 30px/1.2 var(--font-serif);color:oklch(0.8 0.1 82);letter-spacing:0.02em}
+.row15 .n{margin:6px 0 0;font:900 50px/1.15 var(--font-serif);color:oklch(0.95 0.03 85)}
+.row15 .s{margin:8px 0 0;font:700 32px/1.3 var(--font-serif);color:oklch(0.92 0.03 285);word-break:keep-all}
 @keyframes flip14{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 @keyframes lift14{to{transform:translateY(-30px) scale(1.06)}}
 @keyframes settle14{from{transform:translateY(-30px) scale(1.06)}to{transform:none;filter:brightness(0.75)}}`;
@@ -101,6 +105,16 @@
         cap(c.text, 840, at + 0.35, nx - 0.05, 52);
       });
       if (o.lead) cap(o.lead[1], 840, o.lead[0], o.cards[0].at - 0.05, 56);
+    } else if (o.type === "table") {
+      // 생일 표(2026-12-15): 제목 + 줄(rows [{ at, k: 날짜, n: 이름, s: 한 줄 }])이 차례로 쌓이고, 아래 자막(foot [시각, html])
+      if (o.title) cap(o.title, 330, o.t, o.t1, 46).style.color = "oklch(0.86 0.06 85)";
+      o.rows.forEach((r, i) => {
+        const el = box($("div", "row15"), 160, 420 + i * 214, 760, 192);
+        el.innerHTML = `<p class="k">${r.k}</p><p class="n">${r.n}</p><p class="s">${r.s}</p>`;
+        el.dataset.cap = "R" + i;
+        add(anim(el, [`pop10 0.4s var(--soft) ${r.at}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
+      });
+      if (o.foot) cap(o.foot[1], 1090, o.foot[0], o.t1, 54);
     } else if (o.type === "say") {
       const a = arch(o.r, 395, 300, 290, 386);
       add(anim(a, [`pop10 0.45s var(--soft) ${o.t}s both`, `kb10 ${o.t1 - o.t}s linear ${o.t}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
