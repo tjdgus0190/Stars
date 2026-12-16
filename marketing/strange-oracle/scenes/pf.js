@@ -37,6 +37,10 @@
 .row15 .k{margin:0;font:700 30px/1.2 var(--font-serif);color:oklch(0.8 0.1 82);letter-spacing:0.02em}
 .row15 .n{margin:6px 0 0;font:900 50px/1.15 var(--font-serif);color:oklch(0.95 0.03 85)}
 .row15 .s{margin:8px 0 0;font:700 32px/1.3 var(--font-serif);color:oklch(0.92 0.03 285);word-break:keep-all}
+.frame16{position:absolute;opacity:0;padding:18px;box-sizing:border-box;background:linear-gradient(135deg,oklch(0.72 0.11 80),oklch(0.5 0.09 70) 40%,oklch(0.78 0.1 85) 60%,oklch(0.48 0.08 65));border-radius:6px;box-shadow:0 0 0 3px oklch(0.3 0.05 60),0 30px 80px oklch(0.03 0.02 280/0.8)}
+.frame16 .cl{position:absolute;inset:18px;overflow:hidden;box-shadow:inset 0 0 40px oklch(0.1 0.03 60/0.6)}
+.frame16 .im{position:absolute;inset:0;background-size:cover;filter:sepia(0.25) contrast(1.08);box-shadow:inset 0 0 40px oklch(0.1 0.03 60/0.6)}
+@keyframes push16{from{transform:scale(1.04)}to{transform:scale(1.16)}}
 @keyframes flip14{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 @keyframes lift14{to{transform:translateY(-30px) scale(1.06)}}
 @keyframes settle14{from{transform:translateY(-30px) scale(1.06)}to{transform:none;filter:brightness(0.75)}}`;
@@ -115,6 +119,17 @@
         add(anim(el, [`pop10 0.4s var(--soft) ${r.at}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
       });
       if (o.foot) cap(o.foot[1], 1090, o.foot[0], o.t1, 54);
+    } else if (o.type === "frame") {
+      // 안내자가 들려주는 전설(2026-12-16): 금테 액자 속 명화 한 장(천천히 다가감) + 아래 자막이 차례로. art: legend/art 파일 이름, pos: 보이는 자리(CSS background-position)
+      const f = box($("div", "frame16"), 250, 320, 580, 660);
+      f.innerHTML = `<div class="cl"><div class="im"></div></div>`;
+      const im = f.querySelector(".im");
+      im.style.backgroundImage = `url("legend/art/${o.art}.jpg")`;
+      im.style.backgroundPosition = o.pos || "50% 30%";
+      add(anim(f, [`pop10 0.45s var(--soft) ${o.t}s both`, `fo10 0.3s ease-in ${o.t1}s forwards`]));
+      anim(im, [`push16 ${o.t1 - o.t}s linear ${o.t}s both`]);
+      if (o.guide) { const g = arch(o.r, 760, 900, 150, 200); add(anim(g, [`pop10 0.4s var(--soft) ${o.t + 0.3}s both`, `fo10 0.3s ease-in ${o.t1}s forwards`])); }
+      o.lines.forEach(([t, html], i) => { const nx = i < o.lines.length - 1 ? o.lines[i + 1][0] : o.t1; cap(html, 1030, t, nx - 0.05, 54); });
     } else if (o.type === "say") {
       const a = arch(o.r, 395, 300, 290, 386);
       add(anim(a, [`pop10 0.45s var(--soft) ${o.t}s both`, `kb10 ${o.t1 - o.t}s linear ${o.t}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
