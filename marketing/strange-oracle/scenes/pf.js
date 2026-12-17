@@ -130,6 +130,10 @@
       anim(im, [`push16 ${o.t1 - o.t}s linear ${o.t}s both`]);
       if (o.guide) { const g = arch(o.r, 760, 900, 150, 200); add(anim(g, [`pop10 0.4s var(--soft) ${o.t + 0.3}s both`, `fo10 0.3s ease-in ${o.t1}s forwards`])); }
       o.lines.forEach(([t, html], i) => { const nx = i < o.lines.length - 1 ? o.lines[i + 1][0] : o.t1; cap(html, 1030, t, nx - 0.05, 54); });
+    } else if (o.type === "text") {
+      // 글만(2026-12-17): lines [[시각, html]…]이 가운데에 차례로 쌓인다
+      let top = 640;
+      o.lines.forEach(([t, html]) => { const c = cap(html, top, t, o.t1, 60); top += c.innerHTML.split("<br>").length * 100 + 60; });
     } else if (o.type === "say") {
       const a = arch(o.r, 395, 300, 290, 386);
       add(anim(a, [`pop10 0.45s var(--soft) ${o.t}s both`, `kb10 ${o.t1 - o.t}s linear ${o.t}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
