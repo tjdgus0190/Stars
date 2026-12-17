@@ -77,3 +77,4 @@
 - [게시함 2026-12-12 릴스] 안내자의 한마디 · Ⅲ 베다 · 달의 집 key 네 줄(슈라바나·로히니·우타라 아샤다·아르드라) · https://www.instagram.com/reel/Dg10namqfBH/
 - [게시함 2026-12-14 릴스] 카드 고르기(제품 화면 틀 첫 편) · Ⅵ 룬 · 케나즈(횃불)·이사(얼음)·라이도(길) · https://www.instagram.com/reel/Dg6LZBHAtLh/
 - [게시함 2026-12-15 릴스] 생일 표(제품 화면 틀) · Ⅳ 데칸 · 궁수자리 데칸 셋(11/22~12/21) · https://www.instagram.com/reel/Dg9hZJbSsAC/
+- [게시함 2026-12-17 릴스] 일곱 안내자의 대답(제품 화면 틀) · 일곱 방 · 「읽씹 사흘째, 먼저 연락할까?」 · https://www.instagram.com/reel/DhCr6rlsPWg/
