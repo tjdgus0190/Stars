@@ -79,3 +79,4 @@
 - [게시함 2026-12-15 릴스] 생일 표(제품 화면 틀) · Ⅳ 데칸 · 궁수자리 데칸 셋(11/22~12/21) · https://www.instagram.com/reel/Dg9hZJbSsAC/
 - [게시함 2026-12-17 릴스] 일곱 안내자의 대답(제품 화면 틀) · 일곱 방 · 「읽씹 사흘째, 먼저 연락할까?」 · https://www.instagram.com/reel/DhCr6rlsPWg/
 - [게시함 2026-12-18 릴스] 실제 화면 녹화 첫 편 · Ⅰ 만신 · 방울→癸 결과(예시 생일) · https://www.instagram.com/reel/DhFP3bgh521/
+- [게시함 2026-12-19 릴스] 오늘 밤 한마디 · Ⅱ 오검 · 참나무왕 · 「괜찮아」 몇 번 · https://www.instagram.com/reel/DhH3CBdPJMM/
