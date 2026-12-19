@@ -5,12 +5,12 @@
   const T = { b1: 2.6, b2: 2.6, q: 13.4, end: 15.6, dur: 18 };
   const PF = {
     T,
-    hook: { face: "ogham", html: "오늘 「괜찮아」<br><em>몇 번 했어요?</em>", sub: "오검이 묻는 오늘 밤 한마디" },
+    hook: { face: "ogham", html: "오늘 「괜찮아」<br><em>몇 번 했어요?</em>", sub: "남한테 한 것까지 다 세서" },
     segs: [
-      { type: "say", r: "ogham", name: "오검 · 숲의 필경사", t: T.b2, t1: 8.0, lines: [[2.9, "세 번 넘었으면<br>오늘은 <em>꽤 버틴 날</em>이에요"], [5.4, "참나무가 그래요<br>속이 갈라져도 <em>겉은 멀쩡</em>"]] },
-      { type: "say", r: "ogham", name: "그래서", t: 8.0, t1: T.q - 0.1, lines: [[8.2, "다들 <em>제일 늦게</em><br>알아채죠"], [10.6, "오늘 밤 한 사람한테만<br>「<em>나 좀 지쳤어</em>」 보내요"]] },
+      { type: "say", r: "ogham", name: "오검 · 숲의 필경사", t: T.b2, t1: 8.0, lines: [[2.9, "세 번 넘었으면<br>하나는 <em>거짓말</em>이었죠"], [5.4, "참나무가 그래요<br>속이 갈라져도 <em>겉은 멀쩡</em>"]] },
+      { type: "say", r: "ogham", name: "오검 · 숲의 필경사", t: 8.0, t1: T.q - 0.1, lines: [[8.2, "그걸 제일 늦게 아는 게<br><em>나</em>더라고요"], [10.6, "오늘 밤 한 사람한테만<br>「<em>나 좀 지쳤어</em>」 보내요"]] },
     ],
-    ask: { face: "ogham", html: "보낼 사람<br><em>떠올랐어요?</em>", sub: "이름 글자로 읽는 나무 · 오검의 방" },
+    ask: { face: "ogham", html: "오늘 몇 번이었어요?<br><em>댓글에 숫자만</em>", sub: "오검에선 이름 글자마다 나무가 하나씩 있대요" },
     end: { feat: "오검의 방 · <em>이름으로 찾는 내 나무</em>", cta: "내 이름 새겨 보기", url: "프로필 링크에서" },
     sound: {
       key: 65,
