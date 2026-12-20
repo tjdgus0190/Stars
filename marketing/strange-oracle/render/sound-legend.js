@@ -32,7 +32,7 @@ const L = new Float32Array(N), R = new Float32Array(N), VL = new Float32Array(N)
 let seed = 2410000003;
 const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296) * 2 - 1;
 const S = (t) => Math.floor(t * SR);
-const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const smooth = (a, b, x) => { if (!(b > a)) return x >= a ? 1 : 0; /* (2026-12-20) b1=b2(제품 화면 틀)이면 0/0=NaN으로 소리 전체가 비던 문제 */ const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 function put(i, v, pan, send) {
   if (i < 0 || i >= N) return;
@@ -319,6 +319,7 @@ for (let i = 0; i < N; i++) {
   R[i] = Math.tanh((R[i] + RR[i] * 0.6) * 1.3);
   peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
 }
+if (!(peak > 0)) throw new Error("소리가 비었음(peak=" + peak + ")"); // (2026-12-20) 무음 영상이 그대로 나가지 않게
 const g = 0.89 / peak;
 const buf = Buffer.alloc(44 + N * 4);
 buf.write("RIFF", 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write("WAVE", 8); buf.write("fmt ", 12);
