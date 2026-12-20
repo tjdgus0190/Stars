@@ -2,7 +2,7 @@
 // pf.html?ep=<편> → pf/ep/<편>.js(window.PF)를 읽어 ad10·ad13의 그림·움직임(ad10-guides.css)으로 조립한다. 소리는 sound-legend.js가 같은 파일(T·sound)을 읽는다.
 // 편 설정:
 //   T { b1: 첫 장면 끝, b2: 본문 시작(보통 b1), q: 물음 시작, end: 끝 화면 시작, dur: 전체 길이 }
-//   hook { face: 방 코드, bg: 방 코드, html: 첫 줄(첫 프레임부터 보임), sub: 아래 작은 줄 }
+//   hook { face: 방 코드, bg: 방 코드, html: 첫 줄(첫 프레임부터 보임), sub: 아래 작은 줄, punch: 0.3초 안에 초상이 다가옴, blink: [x,y] 깜박이는 별 }
 //   segs [ { type: "chat", r, n: 이름, room: 방 이름, t, t1, q: 내 질문, say: [안내자 말풍선…](마지막은 금빛 되묻기) }
 //          { type: "say", r, t, t1, lines: [[시각, html]…] }  — 초상 아치 + 그 아래 자막이 차례로 ]
 //   notes [[t0, t1, 아래 작은 줄]] · ask { html } (T.q~T.end 큰 물음) · end { feat, cta }
@@ -40,6 +40,10 @@
 .frame16{position:absolute;opacity:0;padding:18px;box-sizing:border-box;background:linear-gradient(135deg,oklch(0.72 0.11 80),oklch(0.5 0.09 70) 40%,oklch(0.78 0.1 85) 60%,oklch(0.48 0.08 65));border-radius:6px;box-shadow:0 0 0 3px oklch(0.3 0.05 60),0 30px 80px oklch(0.03 0.02 280/0.8)}
 .frame16 .cl{position:absolute;inset:18px;overflow:hidden;box-shadow:inset 0 0 40px oklch(0.1 0.03 60/0.6)}
 .frame16 .im{position:absolute;inset:0;background-size:cover;filter:sepia(0.25) contrast(1.08);box-shadow:inset 0 0 40px oklch(0.1 0.03 60/0.6)}
+/* 첫 1초 시험 A 움직임(2026-12-20): hook.punch 초상이 0.3초 안에 확 다가옴, hook.blink [x,y] 깜박이는 별 */
+.star20{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle,oklch(0.99 0.02 90) 0 22%,oklch(0.9 0.1 85/0.8) 38%,transparent 70%);box-shadow:0 0 50px 18px oklch(0.85 0.12 80/0.55)}
+@keyframes punch20{from{transform:scale(1.5)}to{transform:scale(1.1)}}
+@keyframes blink20{0%,100%{opacity:1;transform:scale(1.15)}50%{opacity:0.08;transform:scale(0.45)}}
 @keyframes push16{from{transform:scale(1.04)}to{transform:scale(1.16)}}
 @keyframes flip14{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 @keyframes lift14{to{transform:translateY(-30px) scale(1.06)}}
@@ -60,7 +64,9 @@
   const hook = add($("div", "day10"));
   const face = arch(H.face, 345, 640, 390, 520);
   face.style.opacity = 1;
-  hook.append(anim(face, [`kb10 ${T.b1 + 0.2}s linear 0s both`]));
+  if (H.punch) hook.append(anim(face, [`punch20 0.3s cubic-bezier(.2,.9,.3,1) 0s both`, `kb10 ${T.b1 - 0.1}s linear 0.3s forwards`]));
+  else hook.append(anim(face, [`kb10 ${T.b1 + 0.2}s linear 0s both`]));
+  if (H.blink) { const st = $("div", "star20"); st.style.left = H.blink[0] + "px"; st.style.top = H.blink[1] + "px"; hook.append(anim(st, [`blink20 0.9s ease-in-out 0s infinite`])); }
   const hc = $("p", "cap10", H.html);
   hc.dataset.cap = "H1";
   hc.style.cssText = "top:300px;opacity:1";
