@@ -81,3 +81,4 @@
 - [게시함 2026-12-18 릴스] 실제 화면 녹화 첫 편 · Ⅰ 만신 · 방울→癸 결과(예시 생일) · https://www.instagram.com/reel/DhFP3bgh521/
 - [게시함 2026-12-19 릴스] 오늘 밤 한마디 · Ⅱ 오검 · 참나무왕 · 「괜찮아」 몇 번 · https://www.instagram.com/reel/DhH3CBdPJMM/
 - [게시함 2026-12-21 릴스] 카드 고르기 · Ⅴ 촐킨 · 개(옥)·원숭이(추웬)·재규어(이쉬) · https://www.instagram.com/reel/DhM-uy-TBdZ/
+- [게시함 2026-12-22 릴스] 생일 표 · Ⅳ 데칸 · 염소자리 데칸 셋(12/22~1/19) · https://www.instagram.com/reel/DhPjPi3B_lp/
