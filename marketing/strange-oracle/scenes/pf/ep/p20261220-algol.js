@@ -6,12 +6,12 @@
 //   - 같은 연구팀의 해석이며 논쟁이 있다 → 화면 「한 연구의 해석」, 「반론도 있어요」.
 // 그림: 액자 속 한 장 — decan-ceiling.jpg(CREDITS.md 2026-11-13 행, CC0, 기존 그림). 안내자 초상(데칸).
 // 말투: 데칸(그림자·눈금. 짧고 담백). 외국 이름 하나(알골).
-// 첫 1초 시험 A(움직임): hook.punch(초상이 0.3초 안에 다가옴) + hook.blink(오른쪽 위 별이 0초부터 깜박임). 첫 글자·소리는 전과 같게 둠.
+// (12/20엔 게시 대기를 띄우지 못해 미게시 → 12/23 수요일 전설 칸에 올림.) 첫 1초 시험 12/23 = 가장 좋았던 B(첫 글자): 첫 자막 「나쁜 날은 별 탓?」(7자) 0초. 12/20의 A 장치(punch·blink)는 뺌.
 (function () {
   const T = { b1: 2.6, b2: 2.6, q: 24.0, end: 27.0, dur: 30 };
   const PF = {
     T,
-    hook: { face: "decan", html: "3,200년 전 「나쁜 날」<br><em>별이 정했다?</em>", sub: "데칸이 들려주는 이야기", punch: true, blink: [850, 600] },
+    hook: { face: "decan", html: "나쁜 날은<br><em>별 탓?</em>", sub: "3,200년 전 이집트 달력 이야기" },
     segs: [
       { type: "frame", r: "decan", t: T.b2, t1: T.q - 0.1, art: "decan-ceiling", pos: "50% 22%", guide: true,
         lines: [
