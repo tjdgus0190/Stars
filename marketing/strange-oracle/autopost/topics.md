@@ -83,3 +83,4 @@
 - [게시함 2026-12-19 릴스] 오늘 밤 한마디 · Ⅱ 오검 · 참나무왕 · 「괜찮아」 몇 번 · https://www.instagram.com/reel/DhH3CBdPJMM/
 - [게시함 2026-12-21 릴스] 카드 고르기 · Ⅴ 촐킨 · 개(옥)·원숭이(추웬)·재규어(이쉬) · https://www.instagram.com/reel/DhM-uy-TBdZ/
 - [게시함 2026-12-22 릴스] 생일 표 · Ⅳ 데칸 · 염소자리 데칸 셋(12/22~1/19) · https://www.instagram.com/reel/DhPjPi3B_lp/
+- [게시함 2026-12-24 릴스] 일곱 안내자의 대답 · 일곱 방 · 「이브인데 약속 없음, 이상한가?」 · https://www.instagram.com/reel/DhUtNzdpjSo/
