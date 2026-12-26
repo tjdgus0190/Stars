@@ -85,3 +85,4 @@
 - [게시함 2026-12-22 릴스] 생일 표 · Ⅳ 데칸 · 염소자리 데칸 셋(12/22~1/19) · https://www.instagram.com/reel/DhPjPi3B_lp/
 - [게시함 2026-12-24 릴스] 일곱 안내자의 대답 · 일곱 방 · 「이브인데 약속 없음, 이상한가?」 · https://www.instagram.com/reel/DhUtNzdpjSo/
 - [게시함 2026-12-25 릴스] 실제 화면 녹화 둘째 편 · Ⅵ 룬 · 룬 한 개 뽑기(무료 도구) → 잉와즈 · https://www.instagram.com/reel/DhXSk3mxGo4/
+- [게시함 2026-12-26 릴스] 오늘 밤 한마디 · Ⅲ 베다 · 「올해 남은 밤 6」 미뤄 둔 것 하나 · https://www.instagram.com/reel/DhZ2iBvqxzC/
