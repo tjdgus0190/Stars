@@ -88,3 +88,4 @@
 - [게시함 2026-12-25 릴스] 실제 화면 녹화 둘째 편 · Ⅵ 룬 · 룬 한 개 뽑기(무료 도구) → 잉와즈 · https://www.instagram.com/reel/DhXSk3mxGo4/
 - [게시함 2026-12-26 릴스] 오늘 밤 한마디 · Ⅲ 베다 · 「올해 남은 밤 6」 미뤄 둔 것 하나 · https://www.instagram.com/reel/DhZ2iBvqxzC/
 - [게시함 2026-12-28 릴스] 카드 고르기 · Ⅱ 오검 · 자작나무(베이)·버드나무(살)·마가목(루이스) · https://www.instagram.com/reel/Dhe_8TWTU5f/
+- [게시함 2026-12-29 릴스] 생일 표 · Ⅰ 만신 · 생년 끝자리 다섯(오행) · https://www.instagram.com/reel/DhhkqXxN7-i/
