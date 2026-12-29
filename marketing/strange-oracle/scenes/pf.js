@@ -3,6 +3,7 @@
 // 편 설정:
 //   T { b1: 첫 장면 끝, b2: 본문 시작(보통 b1), q: 물음 시작, end: 끝 화면 시작, dur: 전체 길이 }
 //   hook { face: 방 코드, bg: 방 코드, html: 첫 줄(첫 프레임부터 보임), sub: 아래 작은 줄, punch: 0.3초 안에 초상이 다가옴, blink: [x,y] 깜박이는 별 }
+//   (table: compact: true면 줄 높이를 줄여 다섯 줄까지)
 //   segs [ { type: "chat", r, n: 이름, room: 방 이름, t, t1, q: 내 질문, say: [안내자 말풍선…](마지막은 금빛 되묻기) }
 //          { type: "say", r, t, t1, lines: [[시각, html]…] }  — 초상 아치 + 그 아래 자막이 차례로 ]
 //   notes [[t0, t1, 아래 작은 줄]] · ask { html } (T.q~T.end 큰 물음) · end { feat, cta }
@@ -36,6 +37,7 @@
 .row15{position:absolute;opacity:0;border-radius:26px;padding:20px 34px;box-sizing:border-box;background:oklch(0.24 0.06 285/0.95);border:3px solid oklch(0.82 0.11 82);box-shadow:0 12px 40px oklch(0.05 0.02 280/0.6)}
 .row15 .k{margin:0;font:700 30px/1.2 var(--font-serif);color:oklch(0.8 0.1 82);letter-spacing:0.02em}
 .row15 .n{margin:6px 0 0;font:900 50px/1.15 var(--font-serif);color:oklch(0.95 0.03 85)}
+.row15.c15{padding:14px 30px}.row15.c15 .k{font-size:26px}.row15.c15 .n{margin-top:2px;font-size:44px}.row15.c15 .s{margin-top:4px;font-size:29px}
 .row15 .s{margin:8px 0 0;font:700 32px/1.3 var(--font-serif);color:oklch(0.92 0.03 285);word-break:keep-all}
 .frame16{position:absolute;opacity:0;padding:18px;box-sizing:border-box;background:linear-gradient(135deg,oklch(0.72 0.11 80),oklch(0.5 0.09 70) 40%,oklch(0.78 0.1 85) 60%,oklch(0.48 0.08 65));border-radius:6px;box-shadow:0 0 0 3px oklch(0.3 0.05 60),0 30px 80px oklch(0.03 0.02 280/0.8)}
 .frame16 .cl{position:absolute;inset:18px;overflow:hidden;box-shadow:inset 0 0 40px oklch(0.1 0.03 60/0.6)}
@@ -119,7 +121,7 @@
       // 생일 표(2026-12-15): 제목 + 줄(rows [{ at, k: 날짜, n: 이름, s: 한 줄 }])이 차례로 쌓이고, 아래 자막(foot [시각, html])
       if (o.title) cap(o.title, 330, o.t, o.t1, 46).style.color = "oklch(0.86 0.06 85)";
       o.rows.forEach((r, i) => {
-        const el = box($("div", "row15"), 160, 420 + i * 214, 760, 192);
+        const el = o.compact ? box($("div", "row15 c15"), 160, 400 + i * 168, 760, 156) : box($("div", "row15"), 160, 420 + i * 214, 760, 192); // compact(2026-12-29): 다섯 줄까지 안전 영역 안에
         el.innerHTML = `<p class="k">${r.k}</p><p class="n">${r.n}</p><p class="s">${r.s}</p>`;
         el.dataset.cap = "R" + i;
         add(anim(el, [`pop10 0.4s var(--soft) ${r.at}s both`, `fo10 0.25s ease-in ${o.t1}s forwards`]));
