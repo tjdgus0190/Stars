@@ -90,3 +90,4 @@
 - [게시함 2026-12-28 릴스] 카드 고르기 · Ⅱ 오검 · 자작나무(베이)·버드나무(살)·마가목(루이스) · https://www.instagram.com/reel/Dhe_8TWTU5f/
 - [게시함 2026-12-29 릴스] 생일 표 · Ⅰ 만신 · 생년 끝자리 다섯(오행) · https://www.instagram.com/reel/DhhkqXxN7-i/
 - [게시함 2026-12-31 릴스] 일곱 안내자의 대답 · 일곱 방 · 「다짐, 하지 마」(새해 다짐) · https://www.instagram.com/reel/DhmuuGBCd3f/
+- [게시함 2027-01-01 릴스] 실제 화면 녹화 셋째 편 · 2027 신년운세 「새해의 회랑」(일곱 문) · https://www.instagram.com/reel/DhpSiazyRCZ/
